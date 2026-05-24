@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Clyde 的拼图大冒险</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div id="game-container">
+        <!-- 顶部状态栏 -->
+        <div id="ui-header">
+            <div id="level-indicator">当前关卡: <span id="current-level">1 (3x3)</span></div>
+            <div id="timer-box">时间: <span id="timer">00:00</span></div>
+        </div>
+
+        <!-- 拼图游戏主看板 -->
+        <div id="puzzle-board"></div>
+
+        <!-- 底部控制栏 -->
+        <div id="ui-footer">
+            <button id="restart-btn">重置本关</button>
+            <button id="hint-btn">查看原图</button>
+        </div>
+
+        <!-- 通关/开始弹窗 -->
+        <div id="overlay" class="visible">
+            <h1 id="modal-title">Clyde 拼图游戏</h1>
+            <p id="modal-desc">将打乱的拼图碎片拖拽交换，还原 Clyde 的可爱模样吧！</p>
+            <div id="instructions-card" class="instructions-card">
+                <h3>🎮 玩法说明</h3>
+                <ul>
+                    <li><span class="num">1</span> 拖拽或触摸滑动碎片，可交换两片位置</li>
+                    <li><span class="num">2</span> 遇到困难可随时点击底部 <strong>“查看原图”</strong></li>
+                    <li><span class="num">3</span> 拼出完整图形即可通关，加油！</li>
+                </ul>
+            </div>
+            <button id="start-btn">开始游戏</button>
+        </div>
+    </div>
+
+    <!-- 原图预览浮层 -->
+    <div id="preview-modal">
+        <div id="preview-content">
+            <h3>原图参考</h3>
+            <img id="preview-img" src="assets/images/clyde01.jpg" alt="Clyde 原图">
+            <p>点击任意地方关闭</p>
+        </div>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+
+</html>

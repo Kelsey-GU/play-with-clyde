@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>接住零食！Catch the Treat</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div id="game-container">
+        <!-- 得分与生命值 -->
+        <div id="ui-layer">
+            <div id="score-board">得分: <span id="score">0</span></div>
+            <div id="lives-board">生命值: <span id="lives">❤️❤️❤️</span></div>
+        </div>
+
+        <!-- 游戏画布 -->
+        <canvas id="gameCanvas"></canvas>
+
+        <!-- 游戏结束/开始界面 -->
+        <div id="overlay" class="visible">
+            <h1 id="game-title">接住牛排！</h1>
+            <p id="game-desc">左右移动狗狗，接住美味牛排，躲避巧克力和葡萄！</p>
+            <button id="start-btn">开始游戏</button>
+        </div>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+
+</html>

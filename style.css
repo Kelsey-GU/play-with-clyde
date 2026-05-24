@@ -1,0 +1,939 @@
+/* ==========================================================================
+   Play with Clyde - Global Style System & UI Customization
+   ========================================================================== */
+
+:root {
+    --primary-color: #ff7e5f;
+    --primary-gradient: linear-gradient(135deg, #ff7e5f 0%, #feb47b 100%);
+    --secondary-color: #6c5ce7;
+    --secondary-gradient: linear-gradient(135deg, #6c5ce7 0%, #a29bfe 100%);
+    --bg-dark: #0d0f17;
+    --card-bg: rgba(22, 25, 41, 0.65);
+    --border-color: rgba(255, 255, 255, 0.08);
+    --text-main: #f5f6fa;
+    --text-muted: #a0a5c0;
+    --shadow-soft: 0 12px 40px 0 rgba(0, 0, 0, 0.4);
+    --shadow-inner: inset 0 2px 4px rgba(0, 0, 0, 0.5);
+    --font-heading: 'Fredoka', -apple-system, sans-serif;
+    --font-body: 'Outfit', -apple-system, sans-serif;
+
+    /* 接零食游戏配色变量 */
+    --catch-primary: #ff9f43;
+    --catch-gradient: linear-gradient(135deg, #ff9f43 0%, #ee5253 100%);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    user-select: none;
+    -webkit-user-drag: none;
+}
+
+body {
+    background-color: var(--bg-dark);
+    background: radial-gradient(circle at center, #1b1e30 0%, #0d0f17 100%);
+    color: var(--text-main);
+    font-family: var(--font-body);
+    min-height: 100vh;
+    overflow: hidden;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* --- 背景发光粒子动效 --- */
+.bg-glow {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(100px);
+    z-index: -1;
+    pointer-events: none;
+    opacity: 0.15;
+    animation: pulseGlow 10s infinite alternate ease-in-out;
+}
+
+.bg-glow-left {
+    width: 400px;
+    height: 400px;
+    background: radial-gradient(circle, rgba(255, 126, 95, 0.6) 0%, rgba(255, 126, 95, 0) 70%);
+    top: -100px;
+    left: -100px;
+}
+
+.bg-glow-right {
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle, rgba(108, 92, 231, 0.6) 0%, rgba(108, 92, 231, 0) 70%);
+    bottom: -150px;
+    right: -150px;
+    animation-delay: -5s;
+}
+
+@keyframes pulseGlow {
+    0% {
+        transform: translateY(0) scale(1);
+    }
+
+    100% {
+        transform: translateY(40px) scale(1.15);
+    }
+}
+
+/* --- 统一大容器与分屏逻辑 --- */
+#app-wrapper {
+    width: 100%;
+    max-width: 1200px;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+}
+
+.screen {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    pointer-events: none;
+    transform: scale(0.96);
+    transition: opacity 0.4s cubic-bezier(0.25, 0.8, 0.25, 1), transform 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    padding: 20px;
+}
+
+.screen.visible {
+    opacity: 1;
+    pointer-events: auto;
+    transform: scale(1);
+    z-index: 10;
+}
+
+/* ==========================================================================
+   A. 主菜单界面样式 (Play with Clyde Menu)
+   ========================================================================== */
+
+#menu-screen {
+    max-width: 900px;
+}
+
+#menu-header {
+    text-align: center;
+    margin-bottom: 40px;
+    animation: fadeInDown 0.6s ease-out;
+}
+
+.portal-title {
+    font-family: var(--font-heading);
+    font-size: 3.5rem;
+    font-weight: 700;
+    background: linear-gradient(135deg, #ff7e5f 0%, #feb47b 30%, #a29bfe 70%, #6c5ce7 100%);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: shineText 4s linear infinite;
+    letter-spacing: 0.5px;
+    filter: drop-shadow(0 4px 15px rgba(255, 126, 95, 0.25));
+    margin-bottom: 12px;
+}
+
+.portal-subtitle {
+    font-size: 1.15rem;
+    color: var(--text-muted);
+    font-weight: 400;
+}
+
+/* 卡片布局网格 */
+.game-cards-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 32px;
+    width: 100%;
+    perspective: 1000px;
+    margin-bottom: 40px;
+}
+
+@media (max-width: 768px) {
+    .game-cards-grid {
+        grid-template-columns: 1fr;
+        gap: 24px;
+        overflow-y: auto;
+        max-height: 60vh;
+        padding: 8px;
+    }
+
+    #menu-header {
+        margin-bottom: 20px;
+    }
+
+    .portal-title {
+        font-size: 2.5rem;
+    }
+}
+
+/* 磨砂玻璃卡片 */
+.game-card {
+    background: var(--card-bg);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid var(--border-color);
+    border-radius: 28px;
+    overflow: hidden;
+    box-shadow: var(--shadow-soft);
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.12),
+        box-shadow 0.4s ease,
+        border-color 0.4s ease;
+    cursor: pointer;
+    position: relative;
+}
+
+.game-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.05) 0%, rgba(255, 255, 255, 0) 100%);
+    pointer-events: none;
+    z-index: 2;
+}
+
+.game-card:hover {
+    transform: translateY(-8px) scale(1.02);
+    border-color: rgba(255, 255, 255, 0.18);
+}
+
+#card-catch:hover {
+    box-shadow: 0 20px 45px rgba(255, 159, 67, 0.25);
+}
+
+#card-puzzle:hover {
+    box-shadow: 0 20px 45px rgba(108, 92, 231, 0.25);
+}
+
+.card-badge {
+    position: absolute;
+    top: 18px;
+    left: 18px;
+    background: rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(5px);
+    color: #ffbe76;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    z-index: 10;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* 卡片头部视觉区 */
+.card-visual {
+    height: 180px;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-size: cover;
+    background-position: center;
+    overflow: hidden;
+}
+
+.visual-catch {
+    background: linear-gradient(135deg, #1e272e 0%, #2f3542 100%);
+}
+
+.visual-catch::after {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle, rgba(255, 159, 67, 0.15) 0%, transparent 70%);
+}
+
+.clyde-avatar-glow {
+    font-size: 4.5rem;
+    filter: drop-shadow(0 0 15px rgba(255, 159, 67, 0.4));
+    animation: floatAnim 3s infinite alternate ease-in-out;
+}
+
+.floating-steak {
+    position: absolute;
+    font-size: 2.2rem;
+    right: 25%;
+    top: 20%;
+    filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.3));
+    animation: floatAnim 2.5s infinite alternate-reverse ease-in-out;
+}
+
+.visual-puzzle {
+    background: linear-gradient(135deg, #1b1e30 0%, #0d0f17 100%);
+    background-image: url('clyde-puzzle/assets/images/clyde01.jpg');
+    background-size: cover;
+    background-position: center;
+}
+
+.visual-puzzle::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(15, 17, 26, 0.55);
+    backdrop-filter: blur(1px);
+    transition: backdrop-filter 0.3s ease, background 0.3s ease;
+}
+
+.game-card:hover .visual-puzzle::before {
+    background: rgba(15, 17, 26, 0.3);
+    backdrop-filter: blur(0px);
+}
+
+.puzzle-pieces-icon {
+    font-size: 4rem;
+    z-index: 3;
+    filter: drop-shadow(0 0 12px rgba(108, 92, 231, 0.6));
+    animation: rotateAnim 6s infinite linear;
+}
+
+/* 卡片内容区 */
+.card-body {
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+    background: rgba(14, 16, 28, 0.4);
+}
+
+.card-title {
+    font-family: var(--font-heading);
+    font-size: 1.45rem;
+    font-weight: 600;
+    margin-bottom: 10px;
+    color: var(--text-main);
+    letter-spacing: 0.5px;
+}
+
+.card-desc {
+    font-size: 0.92rem;
+    color: var(--text-muted);
+    line-height: 1.6;
+    margin-bottom: 24px;
+    flex-grow: 1;
+}
+
+/* 卡片内的梯度炫光按钮 */
+.play-btn-grad {
+    border: none;
+    border-radius: 18px;
+    padding: 14px 24px;
+    font-family: var(--font-heading);
+    color: white;
+    font-weight: 600;
+    font-size: 1.05rem;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    letter-spacing: 0.5px;
+}
+
+.play-catch-btn {
+    background: linear-gradient(135deg, #ff9f43 0%, #ee5253 100%);
+    box-shadow: 0 6px 20px rgba(238, 82, 83, 0.35);
+}
+
+.play-catch-btn:hover {
+    box-shadow: 0 10px 25px rgba(238, 82, 83, 0.55);
+    transform: translateY(-2px);
+    filter: brightness(1.08);
+}
+
+.play-puzzle-btn {
+    background: linear-gradient(135deg, #6c5ce7 0%, #a29bfe 100%);
+    box-shadow: 0 6px 20px rgba(108, 92, 231, 0.35);
+}
+
+.play-puzzle-btn:hover {
+    box-shadow: 0 10px 25px rgba(108, 92, 231, 0.55);
+    transform: translateY(-2px);
+    filter: brightness(1.08);
+}
+
+.play-btn-grad:active {
+    transform: translateY(1px) scale(0.99);
+}
+
+.portal-footer {
+    text-align: center;
+    color: rgba(160, 165, 192, 0.4);
+    font-size: 0.85rem;
+}
+
+/* ==========================================================================
+   B. 统一组件：返回主菜单按钮
+   ========================================================================== */
+
+.back-to-menu-btn {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: var(--text-main);
+    padding: 10px 18px;
+    border-radius: 16px;
+    font-family: var(--font-heading);
+    font-weight: 600;
+    font-size: 0.95rem;
+    cursor: pointer;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    transition: all 0.3s ease;
+}
+
+.back-to-menu-btn:hover {
+    background: rgba(255, 255, 255, 0.15);
+    border-color: rgba(255, 255, 255, 0.25);
+    transform: translateX(3px);
+}
+
+.back-to-menu-btn:active {
+    transform: translateX(0) scale(0.97);
+}
+
+/* 统一覆盖层面板 */
+.game-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(10, 11, 19, 0.93);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 80;
+    color: white;
+    text-align: center;
+    padding: 32px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.35s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.game-overlay.visible {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.game-start-btn {
+    flex: none !important;
+    width: 70% !important;
+    max-width: 280px;
+    padding: 16px !important;
+    font-size: 1.2rem !important;
+    border-radius: 35px !important;
+}
+
+/* ==========================================================================
+   C. 接零食游戏专属样式 (Scoped)
+   ========================================================================== */
+
+#catch-game-screen {
+    padding: 0;
+}
+
+#catch-game-container {
+    position: relative;
+    width: 100%;
+    max-width: 450px;
+    height: 100vh;
+    max-height: 820px;
+    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.55);
+    background: url('clyde-catch-treat/assets/game_bg.png') no-repeat center center;
+    background-size: cover;
+    overflow: hidden;
+    border-radius: 28px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+@media (max-width: 480px) {
+    #catch-game-container {
+        max-height: 100vh;
+        border-radius: 0;
+        border: none;
+    }
+}
+
+#catch-canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+    background: transparent;
+}
+
+#catch-ui-layer {
+    position: absolute;
+    top: 80px;
+    /* 下移以避开返回主页按钮 */
+    left: 20px;
+    right: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 20px;
+    z-index: 10;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #fff;
+    background: rgba(255, 255, 255, 0.12);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-radius: 24px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.15);
+}
+
+#catch-score-board,
+#catch-lives-board {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+#catch-score {
+    color: #ffd32a;
+    font-size: 1.3rem;
+    font-weight: 700;
+}
+
+#catch-lives {
+    font-size: 1.1rem;
+    letter-spacing: 2px;
+}
+
+#catch-overlay {
+    background: rgba(24, 34, 44, 0.85);
+}
+
+#catch-game-title {
+    font-family: var(--font-heading);
+    font-size: 2.6rem;
+    font-weight: 700;
+    color: #ffd32a;
+    margin-bottom: 15px;
+    text-shadow: 0 4px 10px rgba(255, 211, 42, 0.3);
+    letter-spacing: 1px;
+}
+
+#catch-game-desc {
+    font-size: 1rem;
+    color: #dcdde1;
+    margin-bottom: 40px;
+    line-height: 1.6;
+    max-width: 320px;
+}
+
+#catch-start-btn {
+    background: linear-gradient(135deg, #ff9f43 0%, #ee5253 100%);
+    color: white;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 10px 25px rgba(238, 82, 83, 0.4);
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#catch-start-btn:hover {
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 0 15px 30px rgba(238, 82, 83, 0.6);
+}
+
+
+/* ==========================================================================
+   D. 拼图游戏专属样式 (Scoped)
+   ========================================================================== */
+
+#puzzle-game-container {
+    width: 100%;
+    max-width: 460px;
+    height: 100vh;
+    max-height: 820px;
+    background: var(--card-bg);
+    backdrop-filter: blur(25px);
+    -webkit-backdrop-filter: blur(25px);
+    border: 1px solid var(--border-color);
+    border-radius: 28px;
+    box-shadow: var(--shadow-soft);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 24px;
+    padding-top: 80px;
+    /* 给返回按钮留出位置 */
+    position: relative;
+    overflow: hidden;
+}
+
+@media (max-width: 480px) {
+    #puzzle-game-container {
+        max-height: 100vh;
+        border-radius: 0;
+        border: none;
+    }
+}
+
+#puzzle-ui-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: var(--text-main);
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+#puzzle-level-indicator {
+    font-family: var(--font-heading);
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: #ffbe76;
+    letter-spacing: 0.5px;
+}
+
+#puzzle-timer-box {
+    font-family: var(--font-body);
+    font-size: 1.1rem;
+    font-weight: 600;
+    background: rgba(255, 255, 255, 0.05);
+    padding: 6px 14px;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+#puzzle-timer-box::before {
+    content: '⏱️';
+    font-size: 0.95rem;
+}
+
+/* 拼图棋盘 */
+#puzzle-board {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    background: #090a0f;
+    border-radius: 16px;
+    display: grid;
+    gap: 3px;
+    padding: 6px;
+    overflow: hidden;
+    box-shadow: var(--shadow-inner);
+    border: 1px solid var(--border-color);
+}
+
+/* 拼图块 */
+.puzzle-piece {
+    width: 100%;
+    height: 100%;
+    background-size: 410px 410px;
+    border-radius: 8px;
+    cursor: grab;
+    transition: transform 0.2s cubic-bezier(0.25, 0.8, 0.25, 1), box-shadow 0.2s ease, filter 0.2s ease;
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.15), 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.puzzle-piece:hover {
+    filter: brightness(1.1);
+    transform: scale(1.02);
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.25), 0 4px 8px rgba(0, 0, 0, 0.4);
+    z-index: 1;
+}
+
+.puzzle-piece:active {
+    cursor: grabbing;
+    transform: scale(0.96);
+    box-shadow: inset 0 4px 10px rgba(0, 0, 0, 0.6);
+    filter: brightness(0.9);
+}
+
+.puzzle-piece.selected {
+    box-shadow: 0 0 0 4px #ffbe76, 0 8px 24px rgba(255, 190, 118, 0.4) !important;
+    transform: scale(0.96);
+    filter: brightness(1.05);
+    z-index: 10;
+}
+
+/* 底部操作区 */
+#puzzle-ui-footer {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    padding-top: 16px;
+}
+
+#puzzle-ui-footer button {
+    flex: 1;
+    background: var(--secondary-gradient);
+    color: white;
+    border: none;
+    padding: 14px 20px;
+    font-family: var(--font-heading);
+    font-size: 1.05rem;
+    font-weight: 600;
+    border-radius: 16px;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(108, 92, 231, 0.3);
+    transition: transform 0.2s, box-shadow 0.2s, filter 0.2s;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    letter-spacing: 0.5px;
+}
+
+#puzzle-ui-footer button:hover {
+    filter: brightness(1.1);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(108, 92, 231, 0.4);
+}
+
+#puzzle-ui-footer button:active {
+    transform: translateY(1px);
+    box-shadow: 0 2px 8px rgba(108, 92, 231, 0.2);
+}
+
+#puzzle-restart-btn {
+    background: var(--primary-gradient) !important;
+    box-shadow: 0 4px 15px rgba(255, 126, 95, 0.3) !important;
+}
+
+#puzzle-restart-btn:hover {
+    box-shadow: 0 6px 20px rgba(255, 126, 95, 0.4) !important;
+}
+
+/* 覆盖层弹窗 */
+#puzzle-modal-title {
+    font-family: var(--font-heading);
+    color: #ffbe76;
+    font-size: 2.4rem;
+    margin-bottom: 16px;
+    text-shadow: 0 2px 10px rgba(255, 190, 118, 0.2);
+    letter-spacing: 1px;
+}
+
+#puzzle-modal-desc {
+    font-family: var(--font-body);
+    font-size: 1.05rem;
+    margin-bottom: 32px;
+    line-height: 1.7;
+    color: var(--text-muted);
+    white-space: pre-line;
+}
+
+#puzzle-start-btn {
+    background: var(--secondary-gradient);
+    border: none;
+    color: white;
+    font-family: var(--font-heading);
+    cursor: pointer;
+    box-shadow: 0 8px 24px rgba(108, 92, 231, 0.4);
+    transition: all 0.3s ease;
+}
+
+#puzzle-start-btn:hover {
+    transform: translateY(-3px) scale(1.03);
+    box-shadow: 0 12px 30px rgba(108, 92, 231, 0.6);
+}
+
+/* 说明卡 */
+.instructions-card {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    padding: 20px;
+    width: 85%;
+    max-width: 360px;
+    margin-bottom: 28px;
+    text-align: left;
+    box-shadow: inset 0 1px 3px rgba(255, 255, 255, 0.05);
+}
+
+.instructions-card h3 {
+    font-family: var(--font-heading);
+    font-size: 1.15rem;
+    color: #ffbe76;
+    margin-bottom: 12px;
+    text-align: center;
+    letter-spacing: 0.5px;
+}
+
+.instructions-card ul {
+    list-style: none;
+}
+
+.instructions-card li {
+    font-family: var(--font-body);
+    font-size: 0.95rem;
+    color: var(--text-muted);
+    line-height: 1.6;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+}
+
+.instructions-card li:last-child {
+    margin-bottom: 0;
+}
+
+.instructions-card .num {
+    background: var(--primary-gradient);
+    color: white;
+    font-size: 0.8rem;
+    font-weight: 700;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-shrink: 0;
+    margin-top: 3px;
+    box-shadow: 0 2px 4px rgba(255, 126, 95, 0.25);
+}
+
+.instructions-card strong {
+    color: #ffbe76;
+}
+
+/* 拼图预览浮层 */
+#puzzle-preview-modal {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(10, 11, 19, 0.92);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 120;
+    color: white;
+    text-align: center;
+    padding: 32px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.35s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+#puzzle-preview-modal.visible {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+#puzzle-preview-content {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--border-color);
+    padding: 24px;
+    border-radius: 24px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+#puzzle-preview-content h3 {
+    font-family: var(--font-heading);
+    font-size: 1.4rem;
+    color: #ffbe76;
+    margin-bottom: 8px;
+}
+
+#puzzle-preview-content img {
+    width: 75vw;
+    max-width: 280px;
+    aspect-ratio: 1/1;
+    object-fit: cover;
+    border: 6px solid #fff;
+    border-radius: 16px;
+    margin: 16px 0;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+}
+
+#puzzle-preview-content p {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    letter-spacing: 0.5px;
+}
+
+/* ==========================================================================
+   E. 基础动画定义
+   ========================================================================== */
+
+@keyframes fadeInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes shineText {
+    to {
+        background-position: 200% center;
+    }
+}
+
+@keyframes floatAnim {
+    0% {
+        transform: translateY(0);
+    }
+
+    100% {
+        transform: translateY(-12px);
+    }
+}
+
+@keyframes rotateAnim {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
