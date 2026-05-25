@@ -65,16 +65,17 @@
         <!-- ==================== 2. 接零食游戏界面 ==================== -->
         <div id="catch-game-screen" class="screen">
             <div id="catch-game-container">
-                <!-- 返回主菜单按钮 -->
-                <button class="back-to-menu-btn" id="catch-back-btn">
-                    <span class="icon">🏠</span> 返回主页
-                </button>
-
-                <!-- 得分与生命值 -->
-                <div id="catch-ui-layer">
-                    <div id="catch-score-board">得分: <span id="catch-score">0</span></div>
-                    <div id="catch-lives-board">生命值: <span id="catch-lives">❤️❤️❤️</span></div>
+                <!-- 统一移动端顶部导航栏 -->
+                <div class="game-header-bar" id="catch-header-bar">
+                    <button class="icon-back-btn" id="catch-back-btn" aria-label="返回主页">
+                        <span class="back-icon">‹</span>
+                    </button>
+                    <div class="header-stats">
+                        <div class="stat-pill score-pill">🥩 <span id="catch-score">0</span></div>
+                        <div class="stat-pill lives-pill"><span id="catch-lives">❤️❤️❤️</span></div>
+                    </div>
                 </div>
+
 
                 <!-- 游戏画布 -->
                 <canvas id="catch-canvas"></canvas>
@@ -91,16 +92,17 @@
         <!-- ==================== 3. 拼图游戏界面 ==================== -->
         <div id="puzzle-game-screen" class="screen">
             <div id="puzzle-game-container">
-                <!-- 返回主菜单按钮 -->
-                <button class="back-to-menu-btn" id="puzzle-back-btn">
-                    <span class="icon">🏠</span> 返回主页
-                </button>
-
-                <!-- 顶部状态栏 -->
-                <div id="puzzle-ui-header">
-                    <div id="puzzle-level-indicator">当前关卡: <span id="puzzle-current-level">1 (3x3)</span></div>
-                    <div id="puzzle-timer-box">时间: <span id="puzzle-timer">00:00</span></div>
+                <!-- 统一移动端顶部导航栏 -->
+                <div class="game-header-bar" id="puzzle-header-bar">
+                    <button class="icon-back-btn" id="puzzle-back-btn" aria-label="返回主页">
+                        <span class="back-icon">‹</span>
+                    </button>
+                    <div class="header-stats">
+                        <div class="stat-pill level-pill">🧩 <span id="puzzle-current-level">1 (3x3)</span></div>
+                        <div class="stat-pill timer-pill">⏱️ <span id="puzzle-timer">00:00</span></div>
+                    </div>
                 </div>
+
 
                 <!-- 拼图游戏主看板 -->
                 <div id="puzzle-board"></div>

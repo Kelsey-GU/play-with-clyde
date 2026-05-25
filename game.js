@@ -416,12 +416,29 @@ const CatchTreatGame = {
         };
     },
 
-    checkCollision(rect1, rect2) {
-        return rect1.x < rect2.x + rect2.width &&
-            rect1.x + rect1.width > rect2.x &&
-            rect1.y < rect2.y + rect2.height &&
-            rect1.y + rect1.height > rect2.y;
+    checkCollision(dog, item) {
+        // 狗狗的中心点
+        const dogCenterX = dog.x + dog.width / 2;
+        const dogCenterY = dog.y + dog.height / 2;
+
+        // 食物中心点 (食物视为一个点)
+        const foodX = item.x + item.width / 2;
+        const foodY = item.y + item.height / 2;
+
+        // 狗狗边界为圆形且面积占图片面积一半：pi * r^2 = 0.5 * (width * height)
+        // 矩形为正方形时，r^2 = (width^2) / (2 * pi)
+        const radiusSquared = (dog.width * dog.width) / (2 * Math.PI);
+
+        // 计算食物点到狗狗中心的距离平方
+        const dx = foodX - dogCenterX;
+        const dy = foodY - dogCenterY;
+        const distanceSquared = (dx * dx) + (dy * dy);
+
+        // 如果距离平方小于半径平方，则发生碰撞
+        return distanceSquared < radiusSquared;
     },
+
+
 
     createExplosion(x, y, color) {
         for (let i = 0; i < 10; i++) {
