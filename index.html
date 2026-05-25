@@ -22,43 +22,50 @@
 
         <!-- ==================== 1. 主选择菜单界面 ==================== -->
         <div id="menu-screen" class="screen visible">
+            <!-- 语言切换器 Floating Language Selector -->
+            <div id="language-selector">
+                <button class="lang-btn active" data-lang="zh-CN">简</button>
+                <button class="lang-btn" data-lang="zh-HK">繁</button>
+                <button class="lang-btn" data-lang="en-GB">EN</button>
+            </div>
+
             <header id="menu-header">
-                <h1 class="portal-title">Play with Clyde</h1>
-                <p class="portal-subtitle">与超萌狗狗 Clyde 一起开启快乐的游戏时间吧！🐾</p>
+                <h1 class="portal-title" data-i18n="portalTitle">Play with Clyde</h1>
+                <p class="portal-subtitle" data-i18n="portalSubtitle">与超萌狗狗 Clyde 一起开启快乐的游戏时间吧！🐾</p>
             </header>
 
             <div class="game-cards-grid">
                 <!-- 卡片一：接零食游戏 -->
                 <div class="game-card" id="card-catch">
-                    <div class="card-badge">动作 · 敏捷</div>
+                    <div class="card-badge" data-i18n="badgeCatch">动作 · 敏捷</div>
                     <div class="card-visual visual-catch">
                         <!-- CSS 绘制的小动画/大骨头或图片背景 -->
                         <div class="clyde-avatar-glow">🐶</div>
                         <div class="floating-steak">🥩</div>
                     </div>
                     <div class="card-body">
-                        <h2 class="card-title">接零食挑战</h2>
-                        <p class="card-desc">左右拖动狗狗，帮贪吃的 Clyde 接住满天掉落的美味牛排！千万要躲开致命的黑巧克力和葡萄哦！</p>
-                        <button class="play-btn-grad play-catch-btn">立即挑战 🥩</button>
+                        <h2 class="card-title" data-i18n="cardTitleCatch">接零食挑战</h2>
+                        <p class="card-desc" data-i18n="cardDescCatch">左右拖动狗狗，帮贪吃的 Clyde 接住满天掉落的美味牛排！千万要躲开致命的黑巧克力和葡萄哦！</p>
+                        <button class="play-btn-grad play-catch-btn" data-i18n="playCatchBtn">立即挑战 🥩</button>
                     </div>
                 </div>
 
                 <!-- 卡片二：拼图游戏 -->
                 <div class="game-card" id="card-puzzle">
-                    <div class="card-badge">益智 · 休闲</div>
+                    <div class="card-badge" data-i18n="badgePuzzle">益智 · 休闲</div>
                     <div class="card-visual visual-puzzle">
                         <div class="puzzle-pieces-icon">🧩</div>
                     </div>
                     <div class="card-body">
-                        <h2 class="card-title">拼图大冒险</h2>
-                        <p class="card-desc">将打乱的图块拖拽交换，还原 Clyde 憨态可掬的超清可爱照片。内置简单、进阶与困难多重难度关卡！</p>
-                        <button class="play-btn-grad play-puzzle-btn">开启拼图 🧩</button>
+                        <h2 class="card-title" data-i18n="cardTitlePuzzle">拼图大冒险</h2>
+                        <p class="card-desc" data-i18n="cardDescPuzzle">将打乱的图块拖拽交换，还原 Clyde 憨态可掬的超清可爱照片。内置简单、进阶与困难多重难度关卡！</p>
+                        <button class="play-btn-grad play-puzzle-btn" data-i18n="playPuzzleBtn">开启拼图 🧩</button>
                     </div>
                 </div>
             </div>
 
             <footer class="portal-footer">
-                <p>© 2026 Play with Clyde. Built with Love for Puppies.</p>
+                <p data-i18n="footerText">© 2026 Play with Clyde. Built with Love for Puppies.</p>
             </footer>
         </div>
 
@@ -67,7 +74,7 @@
             <div id="catch-game-container">
                 <!-- 统一移动端顶部导航栏 -->
                 <div class="game-header-bar" id="catch-header-bar">
-                    <button class="icon-back-btn" id="catch-back-btn" aria-label="返回主页">
+                    <button class="icon-back-btn" id="catch-back-btn" data-i18n="backBtnLabel" aria-label="返回主页">
                         <span class="back-icon">‹</span>
                     </button>
                     <div class="header-stats">
@@ -82,9 +89,9 @@
 
                 <!-- 开始/结束覆盖层 -->
                 <div id="catch-overlay" class="game-overlay visible">
-                    <h1 id="catch-game-title">接住牛排！</h1>
-                    <p id="catch-game-desc">左右滑动或用方向键移动狗狗，接住美味牛排，躲避巧克力！</p>
-                    <button id="catch-start-btn" class="game-start-btn">开始游戏</button>
+                    <h1 id="catch-game-title" data-i18n="catchGameTitle">接住牛排！</h1>
+                    <p id="catch-game-desc" data-i18n="catchGameDesc">左右滑动或用方向键移动狗狗，接住美味牛排，躲避巧克力！</p>
+                    <button id="catch-start-btn" class="game-start-btn" data-i18n="catchStartBtn">开始游戏</button>
                 </div>
             </div>
         </div>
@@ -94,7 +101,7 @@
             <div id="puzzle-game-container">
                 <!-- 统一移动端顶部导航栏 -->
                 <div class="game-header-bar" id="puzzle-header-bar">
-                    <button class="icon-back-btn" id="puzzle-back-btn" aria-label="返回主页">
+                    <button class="icon-back-btn" id="puzzle-back-btn" data-i18n="backBtnLabel" aria-label="返回主页">
                         <span class="back-icon">‹</span>
                     </button>
                     <div class="header-stats">
@@ -109,32 +116,32 @@
 
                 <!-- 底部控制栏 -->
                 <div id="puzzle-ui-footer">
-                    <button id="puzzle-restart-btn">重置本关</button>
-                    <button id="puzzle-hint-btn">查看原图</button>
+                    <button id="puzzle-restart-btn" data-i18n="puzzleRestartBtn">重置本关</button>
+                    <button id="puzzle-hint-btn" data-i18n="puzzleHintBtn">查看原图</button>
                 </div>
 
                 <!-- 通关/开始弹窗 -->
                 <div id="puzzle-overlay" class="game-overlay visible">
-                    <h1 id="puzzle-modal-title">Clyde 拼图游戏</h1>
-                    <p id="puzzle-modal-desc">将打乱的拼图碎片拖拽或点击交换位置，还原 Clyde 的可爱模样吧！</p>
+                    <h1 id="puzzle-modal-title" data-i18n="puzzleModalTitle">Clyde 拼图游戏</h1>
+                    <p id="puzzle-modal-desc" data-i18n="puzzleModalDesc">将打乱的拼图碎片拖拽或点击交换位置，还原 Clyde 的可爱模样吧！</p>
                     <div id="puzzle-instructions-card" class="instructions-card">
-                        <h3>🎮 玩法说明</h3>
+                        <h3 data-i18n="puzzleInstructionsTitle">🎮 玩法说明</h3>
                         <ul>
-                            <li><span class="num">1</span> 拖拽或点击两张碎片可交换它们的位置</li>
-                            <li><span class="num">2</span> 遇到困难可随时点击底部 <strong>“查看原图”</strong></li>
-                            <li><span class="num">3</span> 拼出完整图形即可通关，加油！</li>
+                            <li data-i18n="puzzleRule1"><span class="num">1</span> 拖拽或点击两张碎片可交换它们的位置</li>
+                            <li data-i18n="puzzleRule2"><span class="num">2</span> 遇到困难可随时点击底部 <strong>“查看原图”</strong></li>
+                            <li data-i18n="puzzleRule3"><span class="num">3</span> 拼出完整图形即可通关，加油！</li>
                         </ul>
                     </div>
-                    <button id="puzzle-start-btn" class="game-start-btn">开始游戏</button>
+                    <button id="puzzle-start-btn" class="game-start-btn" data-i18n="puzzleStartBtn">开始游戏</button>
                 </div>
             </div>
 
             <!-- 原图预览浮层 -->
             <div id="puzzle-preview-modal">
                 <div id="puzzle-preview-content">
-                    <h3>原图参考</h3>
+                    <h3 data-i18n="puzzlePreviewTitle">原图参考</h3>
                     <img id="puzzle-preview-img" src="clyde-puzzle/assets/images/clyde01.jpg" alt="Clyde 原图">
-                    <p>点击任意地方关闭</p>
+                    <p data-i18n="puzzlePreviewClose">点击任意地方关闭</p>
                 </div>
             </div>
         </div>

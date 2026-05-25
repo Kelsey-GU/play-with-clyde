@@ -2,6 +2,186 @@
    Play with Clyde - Unified Game Logic Controller
    ========================================================================== */
 
+// --- 国际化语言包 (i18n Dictionaries) ---
+const translations = {
+    'zh-CN': {
+        portalTitle: "Play with Clyde",
+        portalSubtitle: "与超萌狗狗 Clyde 一起开启快乐的游戏时间吧！🐾",
+        badgeCatch: "动作 · 敏捷",
+        cardTitleCatch: "接零食挑战",
+        cardDescCatch: "左右拖动狗狗，帮贪吃的 Clyde 接住满天掉落的美味牛排！千万要躲开致命的黑巧克力哦！",
+        playCatchBtn: "立即挑战 🥩",
+        badgePuzzle: "益智 · 休闲",
+        cardTitlePuzzle: "拼图大冒险",
+        cardDescPuzzle: "将打乱的图块拖拽交换，还原 Clyde 憨态可掬的超清可爱照片。内置简单、进阶与困难多重难度关卡！",
+        playPuzzleBtn: "开启拼图 🧩",
+        footerText: "© 2026 Play with Clyde. Built with Love for Puppies.",
+        backBtnLabel: "返回主页",
+        
+        // Catch game dynamic strings
+        catchGameTitle: "接住牛排！",
+        catchGameDesc: "左右滑动或用方向键移动狗狗，接住美味牛排，躲避巧克力！",
+        catchStartBtn: "开始游戏",
+        catchGameOverTitle: "游戏结束 😭",
+        catchGameOverDesc: "你帮狗子接到了 <span style=\"color:#ffd32a;font-size:1.6rem;font-weight:700\">{score}</span> 块美味牛排！<br>可惜误食了巧克力，快去洗胃催吐！",
+        catchReplayBtn: "再来一次",
+        
+        // Puzzle game dynamic strings
+        puzzleRestartBtn: "重置本关",
+        puzzleHintBtn: "查看原图",
+        puzzleModalTitle: "Clyde 拼图游戏",
+        puzzleModalDesc: "将打乱的拼图碎片拖拽或点击交换位置，还原 Clyde 的可爱模样吧！",
+        puzzleInstructionsTitle: "🎮 玩法说明",
+        puzzleRule1: "<span class=\"num\">1</span> 拖拽或点击两张碎片可交换它们的位置",
+        puzzleRule2: "<span class=\"num\">2</span> 遇到困难可随时点击底部 <strong>“查看原图”</strong>",
+        puzzleRule3: "<span class=\"num\">3</span> 拼出完整图形即可通关，加油！",
+        puzzleStartBtn: "开始游戏",
+        puzzlePreviewTitle: "原图参考",
+        puzzlePreviewClose: "点击任意地方关闭",
+        
+        // Puzzle levels formatting
+        levelEasy: "1 (简单 - 3x3)",
+        levelMedium: "2 (进阶 - 4x4)",
+        levelHard: "3 (困难 - 5x5)",
+        puzzleWinLevelTitle: "太棒了！🎉",
+        puzzleWinLevelDesc: "你已成功还原了本关的 Clyde！\n用时：{time}\n\n准备好迎接下一关更难的挑战了吗？",
+        puzzleWinLevelBtn: "进入下一关",
+        puzzleWinGameTitle: "通关大满贯！🏆",
+        puzzleWinGameDesc: "天呐！你完成了所有强度的拼图挑战！\n你一定超级了解和宠爱 Clyde 吧！🐾",
+        puzzleWinGameBtn: "再玩一次"
+    },
+    'zh-HK': {
+        portalTitle: "Play with Clyde",
+        portalSubtitle: "同超萌狗狗 Clyde 一齊開啟快樂嘅遊戲時間啦！🐾",
+        badgeCatch: "動作 · 敏捷",
+        cardTitleCatch: "接零食挑戰",
+        cardDescCatch: "左右拖動狗狗，幫為食嘅 Clyde 接實成天跌落嚟嘅美味牛扒！千祈要避開致命嘅黑朱古力呀！",
+        playCatchBtn: "即刻挑戰 🥩",
+        badgePuzzle: "益智 · 休閒",
+        cardTitlePuzzle: "拼圖大冒險",
+        cardDescPuzzle: "將打亂嘅拼圖拖拽交換，還原 Clyde 嘅超清可愛相片。內置簡單、進階同困難多重難度副本！",
+        playPuzzleBtn: "開啟拼圖 🧩",
+        footerText: "© 2026 Play with Clyde. Built with Love for Puppies.",
+        backBtnLabel: "返回主頁",
+        
+        // Catch game dynamic strings
+        catchGameTitle: "接實牛扒！",
+        catchGameDesc: "左右滑動或者用方向鍵移郁狗狗，接實美味牛扒，避開危險嘅朱古力！",
+        catchStartBtn: "即刻開始",
+        catchGameOverTitle: "Game Over 😭",
+        catchGameOverDesc: "好嘢！你幫 Clyde 接到咗 <span style=\"color:#ffd32a;font-size:1.6rem;font-weight:700\">{score}</span> 塊美味牛扒！<br>慘喇，誤吞咗朱古力，快啲帶佢去睇獸醫催吐啦！",
+        catchReplayBtn: "再玩一次",
+        
+        // Puzzle game dynamic strings
+        puzzleRestartBtn: "重置本關",
+        puzzleHintBtn: "睇原圖",
+        puzzleModalTitle: "Clyde 拼圖遊戲",
+        puzzleModalDesc: "將打亂嘅拼圖碎片拖拽或者點擊交換位置，還原 Clyde 嘅可愛樣啦！",
+        puzzleInstructionsTitle: "🎮 玩法說明",
+        puzzleRule1: "<span class=\"num\">1</span> 拖拽或者點擊兩張碎片可交換位置",
+        puzzleRule2: "<span class=\"num\">2</span> 有困難隨時點擊底部「睇原圖」",
+        puzzleRule3: "<span class=\"num\">3</span> 拼出完整圖形就通關，加油呀！",
+        puzzleStartBtn: "即刻開始",
+        puzzlePreviewTitle: "原圖參考",
+        puzzlePreviewClose: "點擊任意地方關閉",
+        
+        // Puzzle levels formatting
+        levelEasy: "1 (簡單 - 3x3)",
+        levelMedium: "2 (進階 - 4x4)",
+        levelHard: "3 (困難 - 5x5)",
+        puzzleWinLevelTitle: "犀利呀！🎉",
+        puzzleWinLevelDesc: "犀利！你成功還原咗呢關嘅 Clyde 喇！\n用咗時間：{time}\n\n準備好迎接下一關更難嘅挑戰未？",
+        puzzleWinLevelBtn: "進入下一關",
+        puzzleWinGameTitle: "終極大滿貫！🏆",
+        puzzleWinGameDesc: "天呐！你完成咗所有難度嘅拼圖挑戰！\n你一定超級了解同錫晒 Clyde 啦！🐾",
+        puzzleWinGameBtn: "再玩一次"
+    },
+    'en-GB': {
+        portalTitle: "Play with Clyde",
+        portalSubtitle: "Join our splendid pup Clyde for a jolly good play time! 🐾",
+        badgeCatch: "Action & Agility",
+        cardTitleCatch: "Catch the Treats",
+        cardDescCatch: "Guide Clyde to catch the delicious steaks falling from the sky! Mind you, steer well clear of the poisonous chocolate, mate!",
+        playCatchBtn: "Play Now 🥩",
+        badgePuzzle: "Brain & Puzzle",
+        cardTitlePuzzle: "Puzzle Adventure",
+        cardDescPuzzle: "Swap and arrange jumbled tiles to reveal lovely high-definition photos of Clyde! Features easy, medium, and hard modes.",
+        playPuzzleBtn: "Start Puzzle 🧩",
+        footerText: "© 2026 Play with Clyde. Built with Love for Puppies.",
+        backBtnLabel: "Back to Home",
+        
+        // Catch game dynamic strings
+        catchGameTitle: "Catch the Steaks!",
+        catchGameDesc: "Slide Clyde left and right, or use the arrow keys, to catch tasty steaks and avoid the lethal chocolate!",
+        catchStartBtn: "Let's Go!",
+        catchGameOverTitle: "Game Over 😭",
+        catchGameOverDesc: "Splendid! You caught <span style=\"color:#ffd32a;font-size:1.6rem;font-weight:700\">{score}</span> juicy steaks for Clyde!<br>Alas, Clyde ate a chocolate treat! Quick, head to the vet!",
+        catchReplayBtn: "Have Another Go!",
+        
+        // Puzzle game dynamic strings
+        puzzleRestartBtn: "Reset Level",
+        puzzleHintBtn: "View Photo",
+        puzzleModalTitle: "Clyde's Puzzle",
+        puzzleModalDesc: "Tap or drag the jumbled pieces to swap their positions and reveal the adorable Clyde!",
+        puzzleInstructionsTitle: "🎮 How to Play",
+        puzzleRule1: "<span class=\"num\">1</span> Tap or drag two tiles to swap their positions.",
+        puzzleRule2: "<span class=\"num\">2</span> Stuck? Tap 'View Photo' at the bottom anytime!",
+        puzzleRule3: "<span class=\"num\">3</span> Assemble the full photo to win. Good luck, chap!",
+        puzzleStartBtn: "Start Game",
+        puzzlePreviewTitle: "Reference Photo",
+        puzzlePreviewClose: "Tap anywhere to close",
+        
+        // Puzzle levels formatting
+        levelEasy: "1 (Easy - 3x3)",
+        levelMedium: "2 (Medium - 4x4)",
+        levelHard: "3 (Hard - 5x5)",
+        puzzleWinLevelTitle: "Jolly Good! 🎉",
+        puzzleWinLevelDesc: "Brilliant! You've successfully pieced Clyde back together!\nTime taken: {time}\n\nReady for an even trickier challenge in the next level?",
+        puzzleWinLevelBtn: "Next Level",
+        puzzleWinGameTitle: "Splendid Triumph! 🏆",
+        puzzleWinGameDesc: "Bloody brilliant! You've conquered every puzzle difficulty!\nYou must be Clyde's absolute favourite companion! 🐾",
+        puzzleWinGameBtn: "Play Again"
+    }
+};
+
+let currentLang = localStorage.getItem('clydeGameLang') || 'zh-CN';
+
+function applyLanguage(lang) {
+    currentLang = lang;
+    localStorage.setItem('clydeGameLang', lang);
+
+    // Apply translations to all tagged static elements
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        const text = translations[lang][key];
+        if (text) {
+            if (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA') {
+                el.placeholder = text;
+            } else if (el.classList.contains('icon-back-btn')) {
+                el.setAttribute('aria-label', text);
+            } else {
+                el.innerHTML = text;
+            }
+        }
+    });
+
+    // Style selector active button
+    document.querySelectorAll('.lang-btn').forEach(btn => {
+        if (btn.getAttribute('data-lang') === lang) {
+            btn.classList.add('active');
+        } else {
+            btn.classList.remove('active');
+        }
+    });
+
+    // Refresh dynamic texts in current sub-modules if they are initialized
+    if (activeScreen === 'catch' && CatchTreatGame.overlay) {
+        CatchTreatGame.updateLanguageStrings();
+    } else if (activeScreen === 'puzzle' && PuzzleGame.overlay) {
+        PuzzleGame.updateLanguageStrings();
+    }
+}
+
 // --- 全局路由控制 ---
 let activeScreen = 'menu';
 
@@ -37,6 +217,17 @@ function showScreen(screenId) {
 
 // 绑定导航事件
 document.addEventListener('DOMContentLoaded', () => {
+    // 绑定语言切换点击事件
+    document.querySelectorAll('.lang-btn').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+            const lang = e.currentTarget.getAttribute('data-lang');
+            applyLanguage(lang);
+        });
+    });
+
+    // 载入持久化语言
+    applyLanguage(currentLang);
+
     // 菜单卡片点击/按钮点击进入游戏
     document.querySelector('.play-catch-btn').addEventListener('click', () => showScreen('catch'));
     document.getElementById('card-catch').addEventListener('click', (e) => {
@@ -131,9 +322,7 @@ const CatchTreatGame = {
         // 呈现初始 UI 状态
         this.gameOver = true;
         this.overlay.classList.add('visible');
-        this.gameTitle.innerText = '接住牛排！';
-        this.gameDesc.innerHTML = '左右移动狗狗，接住美味牛排，躲避危险的巧克力！';
-        this.startBtn.innerText = '开始游戏';
+        this.updateLanguageStrings();
     },
 
     preloadAssets() {
@@ -465,9 +654,23 @@ const CatchTreatGame = {
     endGame() {
         this.gameOver = true;
         this.overlay.classList.add('visible');
-        this.gameTitle.innerText = '游戏结束 😭';
-        this.gameDesc.innerHTML = `你帮狗子接到了 <span style="color:#ffd32a;font-size:1.6rem;font-weight:700">${this.score}</span> 块美味牛排！<br>可惜误食了巧克力，快去洗胃催吐！`;
-        this.startBtn.innerText = '再来一次';
+        this.updateLanguageStrings();
+    },
+
+    updateLanguageStrings() {
+        if (!this.overlay) return;
+        const lang = currentLang;
+        if (this.gameOver) {
+            if (this.score === 0 && this.lives === 3) {
+                this.gameTitle.innerText = translations[lang].catchGameTitle;
+                this.gameDesc.innerHTML = translations[lang].catchGameDesc;
+                this.startBtn.innerText = translations[lang].catchStartBtn;
+            } else {
+                this.gameTitle.innerText = translations[lang].catchGameOverTitle;
+                this.gameDesc.innerHTML = translations[lang].catchGameOverDesc.replace('{score}', this.score);
+                this.startBtn.innerText = translations[lang].catchReplayBtn;
+            }
+        }
     },
 
     // 释放资源、清理循环，彻底消除残留行为
@@ -554,18 +757,16 @@ const PuzzleGame = {
         // 默认显示欢迎弹层
         this.overlay.classList.add('visible');
         document.getElementById('puzzle-instructions-card').style.display = 'block';
-        this.modalTitle.innerText = "Clyde 拼图游戏";
-        this.modalDesc.innerText = "将打乱的拼图碎片拖拽或点击交换，还原 Clyde 的可爱模样吧！";
-        this.startBtn.innerText = "开始游戏";
 
         this.currentLevelIndex = 0;
         this.gridSize = this.levels[this.currentLevelIndex].grid;
-        this.levelIndicator.innerText = this.levels[this.currentLevelIndex].label;
 
         // 加载默认拼图原图
         this.currentImage = this.playableImages[0];
         const previewImg = document.getElementById('puzzle-preview-img');
         if (previewImg) previewImg.src = this.currentImage;
+
+        this.updateLanguageStrings();
     },
 
     bindEvents() {
@@ -594,7 +795,7 @@ const PuzzleGame = {
 
     initGameLevel() {
         this.gridSize = this.levels[this.currentLevelIndex].grid;
-        this.levelIndicator.innerText = this.levels[this.currentLevelIndex].label;
+        this.levelIndicator.innerText = this.getLevelLabel(this.currentLevelIndex);
 
         // 随机挑选图片池中的可爱照片
         const randomIndex = Math.floor(Math.random() * this.playableImages.length);
@@ -790,17 +991,48 @@ const PuzzleGame = {
         if (this.currentLevelIndex < this.levels.length - 1) {
             // 通关晋级
             this.currentLevelIndex++;
-            this.modalTitle.innerText = "太棒了！🎉";
-            this.modalDesc.innerText = `你已成功还原了本关的 Clyde！\n用时：${this.timerEl.innerText}\n\n准备好迎接下一关更难的挑战了吗？`;
-            this.startBtn.innerText = "进入下一关";
+            this.updateLanguageStrings();
             this.overlay.classList.add('visible');
         } else {
             // 终极完美大通关
-            this.modalTitle.innerText = "通关大满贯！🏆";
-            this.modalDesc.innerText = `天呐！你完成了所有强度的拼图挑战！\n你一定超级了解和宠爱 Clyde 吧！🐾`;
-            this.startBtn.innerText = "再玩一次";
             this.currentLevelIndex = 0;
+            this.updateLanguageStrings();
             this.overlay.classList.add('visible');
+        }
+    },
+
+    getLevelLabel(index) {
+        const lang = currentLang;
+        const levelConfig = this.levels[index];
+        if (levelConfig.level === 1) return translations[lang].levelEasy;
+        if (levelConfig.level === 2) return translations[lang].levelMedium;
+        if (levelConfig.level === 3) return translations[lang].levelHard;
+        return "";
+    },
+
+    updateLanguageStrings() {
+        if (!this.overlay) return;
+        const lang = currentLang;
+        this.levelIndicator.innerText = this.getLevelLabel(this.currentLevelIndex);
+
+        if (this.overlay.classList.contains('visible')) {
+            const instructionsCard = document.getElementById('puzzle-instructions-card');
+            const isInitial = instructionsCard.style.display !== 'none';
+            if (isInitial) {
+                this.modalTitle.innerText = translations[lang].puzzleModalTitle;
+                this.modalDesc.innerText = translations[lang].puzzleModalDesc;
+                this.startBtn.innerText = translations[lang].puzzleStartBtn;
+            } else {
+                if (this.currentLevelIndex === 0) {
+                    this.modalTitle.innerText = translations[lang].puzzleWinGameTitle;
+                    this.modalDesc.innerText = translations[lang].puzzleWinGameDesc;
+                    this.startBtn.innerText = translations[lang].puzzleWinGameBtn;
+                } else {
+                    this.modalTitle.innerText = translations[lang].puzzleWinLevelTitle;
+                    this.modalDesc.innerText = translations[lang].puzzleWinLevelDesc.replace('{time}', this.timerEl.innerText);
+                    this.startBtn.innerText = translations[lang].puzzleWinLevelBtn;
+                }
+            }
         }
     },
 
